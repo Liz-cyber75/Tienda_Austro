@@ -1,8 +1,4 @@
 ---
-// Header.astro - Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" -> "/productos" ("/" queda igual)
 const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 
 const enlaces = [
@@ -13,24 +9,76 @@ const enlaces = [
 ---
 
 <header class="encabezado">
-  <div class="barra">
-    <a class="marca" href="/">
-      <img src="/favicon.svg" alt="" width="36" height="36" />
-      <span>Tienda Austro</span>
-    </a>
+  <a class="marca" href="/">
+    <img src="/img/sombrero.svg" alt="" width="34" height="34" />
+    <span>Tienda Austro</span>
+  </a>
 
-    <nav aria-label="Principal">
-      <ul class="menu">
-        {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-  </div>
+  <nav aria-label="Principal">
+    <ul>
+      {
+        enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              aria-current={rutaActual === enlace.href ? "page" : undefined}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<style>
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--tarjeta);
+    border-bottom: 1px solid #e6dccb;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--oscuro);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .marca img {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+  }
+
+  ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--suave);
+    font-weight: 600;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a[aria-current="page"],
+  nav a:hover {
+    color: var(--principal);
+    border-bottom-color: var(--principal);
+  }
+</style>
