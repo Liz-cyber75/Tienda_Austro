@@ -1,1 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+// Filtramos solo los productos marcados como destacado: true
 const destacados = productos.filter((p) => p.destacado);
+---
+
+<Layout
+  titulo="Inicio"
+  descripcion="Artesanías de Cuenca y del Austro ecuatoriano"
+>
+  <section class="hero">
+    <h1>Artesanías del Austro</h1>
+    <p>
+      Piezas únicas hechas a mano en Cuenca, Gualaceo, Chordeleg y Sígsig.
+    </p>
+    <a class="boton" href="/productos">Ver catálogo completo</a>
+  </section>
+
+  <section>
+    <h2>Productos destacados</h2>
+
+    <div class="grilla">
+      {
+        destacados.map((producto) => (
+          <ProductCard
+            nombre={producto.nombre}
+            categoria={producto.categoria}
+            precio={producto.precio}
+            imagen={producto.imagen}
+            descripcion={producto.descripcion}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 32px 16px 48px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    color: var(--principal);
+  }
+
+  .hero p {
+    color: var(--suave);
+    max-width: 540px;
+    margin: 0 auto 24px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+</style>
