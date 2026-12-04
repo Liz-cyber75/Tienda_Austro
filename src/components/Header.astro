@@ -1,13 +1,14 @@
 ---
-// Header.astro · Encabezado con logo y menú de navegación
+// Header.astro - Encabezado con logo y menú de navegación
 // Astro.url.pathname nos dice en qué página estamos,
 // así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
+// replace quita la "/" final: "/productos/" -> "/productos" ("/" queda igual)
 const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 
 const enlaces = [
   { texto: "Inicio", href: "/" },
   { texto: "Productos", href: "/productos" },
+  { texto: "Categorías", href: "/categorias" },
 ];
 ---
 

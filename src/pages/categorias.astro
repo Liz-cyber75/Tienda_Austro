@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+// Obtenemos las categorías únicas sin repetir
+const categorias = [...new Set(productos.map((p) => p.categoria))];
+---
+
+<Layout titulo="Categorías" descripcion="Productos agrupados por categoría en Tienda Austro">
+  <h1>Productos por categoría</h1>
+
+  {
+    categorias.map((categoria) => {
+      const productosDeCategoria = productos.filter((p) => p.categoria === categoria);
+      return (
+        <section class="grupo-categoria">
+          <h2>{categoria} ({productosDeCategoria.length})</h2>
+          <div class="grilla">
+            {productosDeCategoria.map((producto) => (
+              <ProductCard {...producto} />
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+</Layout>
+
+<style>
+  .grupo-categoria {
+    margin-bottom: 48px;
+  }
+
+  .grupo-categoria h2 {
+    color: var(--principal);
+    border-bottom: 2px solid var(--paja);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+</style>

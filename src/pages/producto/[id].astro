@@ -1,0 +1,123 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { productos } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { id: producto.id.toString() },
+    props: { producto },
+  }));
+}
+
+const { producto } = Astro.props;
+const precioTexto = $${producto.precio.toFixed(2)};
+const precioSinIva = $${(producto.precio / 1.15).toFixed(2)};
+---
+
+<Layout titulo={producto.nombre} descripcion={producto.descripcion}>
+  <a href="/productos" class="volver">← Volver al catálogo</a>
+
+  <article class="detalle-producto">
+    <div class="columna-imagen">
+      <img src={producto.imagen} alt={producto.nombre} />
+    </div>
+
+    <div class="columna-info">
+      <div class="etiquetas">
+        <span class="categoria">{producto.categoria}</span>
+        {producto.destacado && <span class="destacado">Destacado</span>}
+      </div>
+
+      <h1>{producto.nombre}</h1>
+      <p class="descripcion">{producto.descripcion}</p>
+
+      <div class="caja-precio">
+        <p class="precio-final">{precioTexto} <span>(IVA 15% incluido)</span></p>
+        <p class="precio-base">Precio sin IVA: <strong>{precioSinIva}</strong></p>
+      </div>
+
+      <a href="/productos" class="boton">Seguir explorando</a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .volver {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .detalle-producto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    background: var(--tarjeta);
+    padding: 24px;
+    border-radius: var(--radio);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    align-items: center;
+  }
+
+  .etiquetas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .categoria,
+  .destacado {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .categoria {
+    background: var(--paja);
+    color: var(--oscuro);
+  }
+
+  .destacado {
+    background: var(--principal);
+    color: #fff;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    color: var(--oscuro);
+  }
+
+  .descripcion {
+    color: var(--suave);
+    margin-bottom: 24px;
+  }
+
+  .caja-precio {
+    background: var(--fondo);
+    padding: 16px;
+    border-radius: var(--radio);
+    margin-bottom: 24px;
+  }
+
+  .precio-final {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--principal);
+    margin: 0 0 4px;
+  }
+
+  .precio-final span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--suave);
+  }
+
+  .precio-base {
+    margin: 0;
+    color: var(--suave);
+    font-size: 0.95rem;
+  }
+</style>

@@ -22,19 +22,13 @@ const destacados = productos.filter((p) => p.destacado);
   <section>
     <h2>Productos destacados</h2>
 
-    <div class="grilla">
-      {
-        destacados.map((producto) => (
-          <ProductCard
-            nombre={producto.nombre}
-            categoria={producto.categoria}
-            precio={producto.precio}
-            imagen={producto.imagen}
-            descripcion={producto.descripcion}
-          />
-        ))
-      }
-    </div>
+   <div class="grilla">
+  {
+    destacados.map((producto) => (
+      <ProductCard {...producto} />
+    ))
+  }
+</div>
   </section>
 </Layout>
 
