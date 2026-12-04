@@ -1,10 +1,111 @@
 ---
-// Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
-const anio = new Date().getFullYear();
+const anioActual = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="contenedor-pie">
+    <div class="columna">
+      <h3>Tienda Austro</h3>
+      <p>
+        Artesanías auténticas hechas a mano en Cuenca, Gualaceo, Chordeleg y
+        Sígsig. Apoyando el talento local del sur del Ecuador.
+      </p>
+    </div>
+
+    <div class="columna">
+      <h4>Navegación rápida</h4>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/productos">Catálogo completo</a></li>
+        <li><a href="/categorias">Productos por categoría</a></li>
+      </ul>
+    </div>
+
+    <div class="columna">
+      <h4>Envíos y pagos</h4>
+      <p>Envíos a domicilio dentro de Cuenca y todo el Ecuador.</p>
+      <p>Precios en dólares (USD) · IVA 15% incluido.</p>
+      <p class="metodos">Pagos: Transferencia bancaria · Deuna · Efectivo</p>
+    </div>
+  </div>
+
+  <div class="barra-inferior">
+    <p>
+      &copy; {anioActual} Tienda Austro &middot; Proyecto académico de Diseño Web
+      &middot; ITSP Sudamericano
+    </p>
+  </div>
 </footer>
+
+<style>
+  .pie {
+    margin-top: 60px;
+    background: var(--tarjeta);
+    border-top: 2px solid var(--paja);
+    color: var(--suave);
+    font-size: 0.92rem;
+  }
+
+  .contenedor-pie {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+
+  .columna h3 {
+    color: var(--principal);
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+  }
+
+  .columna h4 {
+    color: var(--oscuro);
+    margin: 0 0 10px;
+    font-size: 1rem;
+  }
+
+  .columna p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+
+  .metodos {
+    font-weight: 600;
+    color: var(--oscuro);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ul a {
+    color: var(--suave);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  ul a:hover {
+    color: var(--principal);
+    text-decoration: underline;
+  }
+
+  .barra-inferior {
+    border-top: 1px solid #e6dccb;
+    text-align: center;
+    padding: 16px 24px;
+    font-size: 0.85rem;
+    background: var(--fondo);
+  }
+
+  .barra-inferior p {
+    margin: 0;
+  }
+</style>
