@@ -1,13 +1,13 @@
 ---
 const { id, nombre, categoria, precio, imagen, descripcion, destacado } = Astro.props;
 
-const precioTexto = $${precio.toFixed(2)};
-const precioSinIva = $${(precio / 1.15).toFixed(2)};
+const precioTexto = "$" + precio.toFixed(2);
+const precioSinIva = "$" + (precio / 1.15).toFixed(2);
 ---
 
 <article class="tarjeta">
   <div class="imagen-contenedor">
-    <a href={/producto/${id}}>
+    <a href={`/producto/${id}`}>
       <img src={imagen} alt={nombre} width="400" height="300" loading="lazy" />
     </a>
     {destacado && <span class="badge-destacado">Destacado</span>}
@@ -15,7 +15,7 @@ const precioSinIva = $${(precio / 1.15).toFixed(2)};
 
   <div class="cuerpo">
     <span class="etiqueta">{categoria}</span>
-    <h3><a href={/producto/${id}}>{nombre}</a></h3>
+    <h3><a href={`/producto/${id}`}>{nombre}</a></h3>
     <p class="descripcion">{descripcion}</p>
 
     <div class="pie-tarjeta">
@@ -23,7 +23,7 @@ const precioSinIva = $${(precio / 1.15).toFixed(2)};
         <strong class="precio">{precioTexto}</strong>
         <small class="sin-iva">Sin IVA: {precioSinIva}</small>
       </div>
-      <a class="boton" href={/producto/${id}}>Ver detalle</a>
+      <a class="boton" href={`/producto/${id}`}>Ver detalle</a>
     </div>
   </div>
 </article>
